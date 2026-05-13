@@ -1,0 +1,270 @@
+# Data Wrangling I Practical
+
+## Aim
+
+Perform Data Wrangling operations using Python on an open source dataset.
+
+Dataset Used: Titanic Dataset
+
+Source: [Kaggle Titanic Dataset](https://www.kaggle.com/datasets/yasserh/titanic-dataset?utm_source=chatgpt.com)
+
+---
+
+# Import Required Libraries
+
+```python id="c6v8x2"
+import pandas as pd
+import numpy as np
+```
+
+---
+
+# Load Dataset
+
+```python id="q4n7m1"
+df = pd.read_csv("Titanic-Dataset.csv")
+
+print(df.head())
+```
+
+---
+
+# Check Dimensions of Dataset
+
+```python id="k9t3w5"
+print("Number of Rows and Columns")
+
+print(df.shape)
+```
+
+---
+
+# Display Column Names
+
+```python id="f1x6r8"
+print(df.columns)
+```
+
+---
+
+# Check Data Types
+
+```python id="j7u2p4"
+print(df.dtypes)
+```
+
+---
+
+# Check Missing Values
+
+```python id="m5z8n6"
+print(df.isnull().sum())
+```
+
+---
+
+# Display Statistical Information
+
+```python id="v2w4k9"
+print(df.describe())
+```
+
+---
+
+# Fill Missing Values
+
+```python id="r8t1y3"
+df['Age'].fillna(df['Age'].mean(), inplace=True)
+
+df['Embarked'].fillna(df['Embarked'].mode()[0], inplace=True)
+
+print(df.isnull().sum())
+```
+
+---
+
+# Convert Data Types
+
+```python id="u3m6x5"
+df['Survived'] = df['Survived'].astype(int)
+
+print(df.dtypes)
+```
+
+---
+
+# Convert Categorical Data into Numeric Data
+
+```python id="n4q7p2"
+df['Sex'] = df['Sex'].map({
+    'male':0,
+    'female':1
+})
+
+df['Embarked'] = df['Embarked'].map({
+    'S':0,
+    'C':1,
+    'Q':2
+})
+
+print(df.head())
+```
+
+---
+
+# Normalize Age Column
+
+```python id="y1k5t8"
+df['Age'] = (
+    (df['Age'] - df['Age'].min()) /
+    (df['Age'].max() - df['Age'].min())
+)
+
+print(df['Age'].head())
+```
+
+---
+
+# Final Dataset Information
+
+```python id="d7v3m9"
+print(df.info())
+```
+
+---
+
+# Full Program
+
+```python id="z5x2n8"
+import pandas as pd
+import numpy as np
+
+# Load dataset
+df = pd.read_csv("Titanic-Dataset.csv")
+
+# Display first rows
+print(df.head())
+
+# Dataset dimensions
+print("\nShape of Dataset")
+print(df.shape)
+
+# Column names
+print("\nColumn Names")
+print(df.columns)
+
+# Data types
+print("\nData Types")
+print(df.dtypes)
+
+# Missing values
+print("\nMissing Values")
+print(df.isnull().sum())
+
+# Statistical details
+print("\nStatistical Information")
+print(df.describe())
+
+# Fill missing values
+df['Age'].fillna(df['Age'].mean(), inplace=True)
+
+df['Embarked'].fillna(df['Embarked'].mode()[0], inplace=True)
+
+# Convert datatype
+df['Survived'] = df['Survived'].astype(int)
+
+# Convert categorical to numeric
+df['Sex'] = df['Sex'].map({
+    'male':0,
+    'female':1
+})
+
+df['Embarked'] = df['Embarked'].map({
+    'S':0,
+    'C':1,
+    'Q':2
+})
+
+# Normalize Age column
+df['Age'] = (
+    (df['Age'] - df['Age'].min()) /
+    (df['Age'].max() - df['Age'].min())
+)
+
+# Final dataset info
+print("\nFinal Dataset Information")
+print(df.info())
+
+print("\nUpdated Dataset")
+print(df.head())
+```
+
+---
+
+# Explanation
+
+## Import Libraries
+
+Pandas and NumPy libraries are imported for data analysis.
+
+## Load Dataset
+
+Dataset is loaded using `read_csv()` function.
+
+## Missing Values
+
+`isnull()` checks empty values in dataset.
+
+## describe()
+
+`describe()` gives statistical summary like mean, min, max etc.
+
+## Data Formatting
+
+Data types are checked using `dtypes`.
+
+## Categorical to Numeric
+
+Text values like male/female are converted into numbers.
+
+## Normalization
+
+Normalization scales values between 0 and 1.
+
+---
+
+# Observations
+
+1. Dataset contained missing values in Age and Embarked columns.
+2. Missing values were replaced using mean and mode.
+3. Categorical values converted into numeric form.
+4. Data normalization improved consistency.
+5. Dataset became ready for analysis and machine learning.
+
+---
+
+# Viva Questions
+
+## What is Data Wrangling?
+
+Data wrangling is process of cleaning and transforming data.
+
+## What is Pandas?
+
+Pandas is Python library used for data analysis.
+
+## What is Normalization?
+
+Normalization scales values into fixed range.
+
+## What is Missing Value?
+
+Missing value is empty or null data.
+
+## What is `describe()` function?
+
+It gives statistical summary of dataset.
+
+## Why convert categorical data into numeric?
+
+Machine learning algorithms work better with numeric data.

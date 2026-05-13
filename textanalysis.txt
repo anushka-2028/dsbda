@@ -1,0 +1,287 @@
+# Text Analytics Practical
+
+## Aim
+
+1. Extract sample document and apply document preprocessing methods:
+
+* Tokenization
+* POS Tagging
+* Stop Words Removal
+* Stemming
+* Lemmatization
+
+2. Create document representation using:
+
+* Term Frequency (TF)
+* Inverse Document Frequency (IDF)
+
+---
+
+# Step 1: Open Jupyter Notebook
+
+Open:
+
+* **Anaconda Navigator → Jupyter Notebook**
+  OR
+* **Google Colab**
+
+Create a new Python notebook.
+
+---
+
+# Step 2: Install Required Libraries
+
+Copy this code:
+
+```python id="whtw8m"
+!pip install nltk scikit-learn
+```
+
+---
+
+# Step 3: Import Libraries
+
+Copy this code:
+
+```python id="asbx1u"
+import nltk
+from nltk.tokenize import word_tokenize
+from nltk.corpus import stopwords
+from nltk.stem import PorterStemmer, WordNetLemmatizer
+from nltk import pos_tag
+from sklearn.feature_extraction.text import TfidfVectorizer
+```
+
+---
+
+# Step 4: Download NLTK Data
+
+Copy this code:
+
+```python id="j7b9u3"
+nltk.download('punkt')
+nltk.download('stopwords')
+nltk.download('averaged_perceptron_tagger')
+nltk.download('wordnet')
+```
+
+---
+
+# Step 5: Create Sample Document
+
+Copy this code:
+
+```python id="30h1u5"
+text = "Text analytics is the process of converting unstructured text data into meaningful information."
+```
+
+---
+
+# Step 6: Tokenization
+
+Copy this code:
+
+```python id="bjlwmv"
+tokens = word_tokenize(text)
+
+print("Tokens:")
+print(tokens)
+```
+
+---
+
+# Step 7: POS Tagging
+
+Copy this code:
+
+```python id="8hfjlwm"
+pos = pos_tag(tokens)
+
+print("POS Tagging:")
+print(pos)
+```
+
+---
+
+# Step 8: Stop Words Removal
+
+Copy this code:
+
+```python id="j8gc6l"
+stop_words = set(stopwords.words('english'))
+
+filtered_words = [word for word in tokens if word.lower() not in stop_words]
+
+print("After Stop Word Removal:")
+print(filtered_words)
+```
+
+---
+
+# Step 9: Stemming
+
+Copy this code:
+
+```python id="9wzkz9"
+ps = PorterStemmer()
+
+stemmed_words = [ps.stem(word) for word in filtered_words]
+
+print("Stemmed Words:")
+print(stemmed_words)
+```
+
+---
+
+# Step 10: Lemmatization
+
+Copy this code:
+
+```python id="0u3x2h"
+lemmatizer = WordNetLemmatizer()
+
+lemmatized_words = [lemmatizer.lemmatize(word) for word in filtered_words]
+
+print("Lemmatized Words:")
+print(lemmatized_words)
+```
+
+---
+
+# Step 11: TF-IDF Representation
+
+Copy this code:
+
+```python id="w1b4m5"
+documents = [
+    "Text analytics converts text into information",
+    "Text mining and analytics are useful",
+    "Information can be extracted from text data"
+]
+
+vectorizer = TfidfVectorizer()
+
+tfidf_matrix = vectorizer.fit_transform(documents)
+
+print("TF-IDF Matrix:")
+print(tfidf_matrix.toarray())
+
+print("Feature Names:")
+print(vectorizer.get_feature_names_out())
+```
+
+---
+
+# Full Practical Program
+
+Copy this complete code:
+
+```python id="njskd4"
+import nltk
+from nltk.tokenize import word_tokenize
+from nltk.corpus import stopwords
+from nltk.stem import PorterStemmer, WordNetLemmatizer
+from nltk import pos_tag
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+# Download datasets
+nltk.download('punkt')
+nltk.download('stopwords')
+nltk.download('averaged_perceptron_tagger')
+nltk.download('wordnet')
+
+# Sample text
+text = "Text analytics is the process of converting unstructured text data into meaningful information."
+
+# Tokenization
+tokens = word_tokenize(text)
+print("Tokens:")
+print(tokens)
+
+# POS Tagging
+pos = pos_tag(tokens)
+print("\nPOS Tagging:")
+print(pos)
+
+# Stop word removal
+stop_words = set(stopwords.words('english'))
+
+filtered_words = [word for word in tokens if word.lower() not in stop_words]
+
+print("\nAfter Stop Word Removal:")
+print(filtered_words)
+
+# Stemming
+ps = PorterStemmer()
+
+stemmed_words = [ps.stem(word) for word in filtered_words]
+
+print("\nStemmed Words:")
+print(stemmed_words)
+
+# Lemmatization
+lemmatizer = WordNetLemmatizer()
+
+lemmatized_words = [lemmatizer.lemmatize(word) for word in filtered_words]
+
+print("\nLemmatized Words:")
+print(lemmatized_words)
+
+# TF-IDF
+documents = [
+    "Text analytics converts text into information",
+    "Text mining and analytics are useful",
+    "Information can be extracted from text data"
+]
+
+vectorizer = TfidfVectorizer()
+
+tfidf_matrix = vectorizer.fit_transform(documents)
+
+print("\nTF-IDF Matrix:")
+print(tfidf_matrix.toarray())
+
+print("\nFeature Names:")
+print(vectorizer.get_feature_names_out())
+```
+
+---
+
+# Observations / Inference
+
+Write these points in exam:
+
+1. Tokenization splits text into individual words.
+2. POS tagging identifies grammatical roles of words.
+3. Stop words removal removes unnecessary words.
+4. Stemming converts words to root form.
+5. Lemmatization converts words into meaningful base words.
+6. TF-IDF helps identify important words in documents.
+
+---
+
+# Viva Questions with Answers
+
+## 1. What is Tokenization?
+
+Tokenization is splitting text into smaller units called tokens.
+
+## 2. What is POS Tagging?
+
+POS tagging identifies parts of speech like noun, verb, adjective etc.
+
+## 3. What are Stop Words?
+
+Stop words are commonly used words like "is", "the", "and".
+
+## 4. What is Stemming?
+
+Stemming reduces words to root form.
+
+## 5. What is Lemmatization?
+
+Lemmatization converts words into meaningful dictionary form.
+
+## 6. What is TF-IDF?
+
+TF-IDF measures importance of words in a document.

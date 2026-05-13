@@ -1,0 +1,310 @@
+# Data Analytics II Practical (Easy Version)
+
+Using Logistic Regression on Social_Network_Ads dataset.
+Reference file used: 
+
+---
+
+# Import Libraries
+
+```python id="x8s2a1"
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import confusion_matrix
+from sklearn.metrics import accuracy_score, precision_score, recall_score
+```
+
+---
+
+# Load Dataset
+
+```python id="0f7x3c"
+df = pd.read_csv("Assignment-A5-Social_Network_Ads.csv")
+
+print(df.head())
+```
+
+---
+
+# Convert Gender into Numeric Values
+
+```python id="i7zv4t"
+df['Gender'] = df['Gender'].map({
+    'Male':0,
+    'Female':1
+})
+```
+
+---
+
+# Select Input and Output
+
+```python id="c7pn3e"
+X = df[['Gender','Age','EstimatedSalary']]
+
+y = df['Purchased']
+```
+
+---
+
+# Split Dataset
+
+```python id="w5q8d2"
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.25,
+    random_state=42
+)
+```
+
+---
+
+# Feature Scaling
+
+```python id="vh3m5g"
+sc = StandardScaler()
+
+X_train = sc.fit_transform(X_train)
+
+X_test = sc.transform(X_test)
+```
+
+---
+
+# Train Logistic Regression Model
+
+```python id="gx6v2m"
+classifier = LogisticRegression()
+
+classifier.fit(X_train, y_train)
+```
+
+---
+
+# Predict Values
+
+```python id="g1t5p9"
+y_pred = classifier.predict(X_test)
+
+print(y_pred)
+```
+
+---
+
+# Confusion Matrix
+
+```python id="jlwm5o"
+cm = confusion_matrix(y_test, y_pred)
+
+print("Confusion Matrix:")
+print(cm)
+```
+
+---
+
+# Find TP, TN, FP, FN
+
+```python id="4qq7c6"
+TN, FP, FN, TP = cm.ravel()
+
+print("True Positive =", TP)
+print("False Positive =", FP)
+print("True Negative =", TN)
+print("False Negative =", FN)
+```
+
+---
+
+# Accuracy
+
+```python id="s76dbe"
+accuracy = accuracy_score(y_test, y_pred)
+
+print("Accuracy =", accuracy)
+```
+
+---
+
+# Error Rate
+
+```python id="a7sjwr"
+error_rate = 1 - accuracy
+
+print("Error Rate =", error_rate)
+```
+
+---
+
+# Precision
+
+```python id="2nb4k1"
+precision = precision_score(y_test, y_pred)
+
+print("Precision =", precision)
+```
+
+---
+
+# Recall
+
+```python id="c1m5f4"
+recall = recall_score(y_test, y_pred)
+
+print("Recall =", recall)
+```
+
+---
+
+# Heatmap Visualization
+
+```python id="rujlwm"
+sns.heatmap(cm, annot=True, fmt='d', cmap='Blues')
+
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+plt.title("Confusion Matrix")
+
+plt.show()
+```
+
+---
+
+# Full Program
+
+```python id="mx5z8u"
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import confusion_matrix
+from sklearn.metrics import accuracy_score, precision_score, recall_score
+
+# Load dataset
+df = pd.read_csv("Assignment-A5-Social_Network_Ads.csv")
+
+print(df.head())
+
+# Convert Gender into numeric
+df['Gender'] = df['Gender'].map({
+    'Male':0,
+    'Female':1
+})
+
+# Input and Output
+X = df[['Gender','Age','EstimatedSalary']]
+y = df['Purchased']
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.25,
+    random_state=42
+)
+
+# Feature scaling
+sc = StandardScaler()
+
+X_train = sc.fit_transform(X_train)
+X_test = sc.transform(X_test)
+
+# Train model
+classifier = LogisticRegression()
+
+classifier.fit(X_train, y_train)
+
+# Prediction
+y_pred = classifier.predict(X_test)
+
+print(y_pred)
+
+# Confusion Matrix
+cm = confusion_matrix(y_test, y_pred)
+
+print("Confusion Matrix:")
+print(cm)
+
+# TP TN FP FN
+TN, FP, FN, TP = cm.ravel()
+
+print("True Positive =", TP)
+print("False Positive =", FP)
+print("True Negative =", TN)
+print("False Negative =", FN)
+
+# Accuracy
+accuracy = accuracy_score(y_test, y_pred)
+
+print("Accuracy =", accuracy)
+
+# Error Rate
+error_rate = 1 - accuracy
+
+print("Error Rate =", error_rate)
+
+# Precision
+precision = precision_score(y_test, y_pred)
+
+print("Precision =", precision)
+
+# Recall
+recall = recall_score(y_test, y_pred)
+
+print("Recall =", recall)
+
+# Heatmap
+sns.heatmap(cm, annot=True, fmt='d', cmap='Blues')
+
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+plt.title("Confusion Matrix")
+
+plt.show()
+```
+
+---
+
+# Observations
+
+1. Logistic Regression is used for classification.
+2. Model predicts whether customer purchased product or not.
+3. Confusion matrix shows correct and wrong predictions.
+4. Accuracy gives overall performance.
+5. Precision and Recall measure prediction quality.
+
+---
+
+# Viva Questions
+
+## What is Logistic Regression?
+
+Logistic Regression is a classification algorithm.
+
+## Why use Feature Scaling?
+
+Feature scaling improves model performance.
+
+## What is Confusion Matrix?
+
+It shows prediction results in table format.
+
+## What is Accuracy?
+
+Accuracy is percentage of correct predictions.
+
+## What is Precision?
+
+Precision measures correct positive predictions.
+
+## What is Recall?
+
+Recall measures correctly predicted actual positive values.

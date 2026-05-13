@@ -1,0 +1,228 @@
+# Data Wrangling II Practical
+
+## Aim
+
+Create an Academic Performance dataset and perform:
+
+1. Missing value handling
+2. Outlier detection
+3. Data transformation
+
+---
+
+# Import Libraries
+
+```python id="k3m7x2"
+import pandas as pd
+import numpy as np
+```
+
+---
+
+# Create Academic Performance Dataset
+
+```python id="v9p2f4"
+data = {
+    'Name':['Amit','Sneha','Rahul','Pooja','Kiran'],
+    'Age':[20,21,np.nan,22,20],
+    'Marks':[85,90,400,78,np.nan],
+    'Attendance':[90,95,85,np.nan,88]
+}
+
+df = pd.DataFrame(data)
+
+print(df)
+```
+
+---
+
+# Check Missing Values
+
+```python id="s7n4y8"
+print(df.isnull().sum())
+```
+
+---
+
+# Fill Missing Values
+
+```python id="m5q1t6"
+df['Age'].fillna(df['Age'].mean(), inplace=True)
+
+df['Marks'].fillna(df['Marks'].mean(), inplace=True)
+
+df['Attendance'].fillna(df['Attendance'].mean(), inplace=True)
+
+print(df)
+```
+
+---
+
+# Find Outliers using IQR Method
+
+```python id="w2r8k5"
+Q1 = df['Marks'].quantile(0.25)
+
+Q3 = df['Marks'].quantile(0.75)
+
+IQR = Q3 - Q1
+
+lower_limit = Q1 - 1.5 * IQR
+
+upper_limit = Q3 + 1.5 * IQR
+
+print("Lower Limit =", lower_limit)
+
+print("Upper Limit =", upper_limit)
+```
+
+---
+
+# Remove Outliers
+
+```python id="p6t3v9"
+df = df[
+    (df['Marks'] >= lower_limit) &
+    (df['Marks'] <= upper_limit)
+]
+
+print(df)
+```
+
+---
+
+# Data Transformation using Normalization
+
+```python id="u1z5x7"
+df['Marks'] = (
+    (df['Marks'] - df['Marks'].min()) /
+    (df['Marks'].max() - df['Marks'].min())
+)
+
+print(df)
+```
+
+---
+
+# Full Program
+
+```python id="d4w8m1"
+import pandas as pd
+import numpy as np
+
+# Create dataset
+data = {
+    'Name':['Amit','Sneha','Rahul','Pooja','Kiran'],
+    'Age':[20,21,np.nan,22,20],
+    'Marks':[85,90,400,78,np.nan],
+    'Attendance':[90,95,85,np.nan,88]
+}
+
+df = pd.DataFrame(data)
+
+print("Original Dataset")
+print(df)
+
+# Missing values
+print("\nMissing Values")
+print(df.isnull().sum())
+
+# Fill missing values
+df['Age'].fillna(df['Age'].mean(), inplace=True)
+
+df['Marks'].fillna(df['Marks'].mean(), inplace=True)
+
+df['Attendance'].fillna(df['Attendance'].mean(), inplace=True)
+
+print("\nDataset After Handling Missing Values")
+print(df)
+
+# Outlier detection
+Q1 = df['Marks'].quantile(0.25)
+
+Q3 = df['Marks'].quantile(0.75)
+
+IQR = Q3 - Q1
+
+lower_limit = Q1 - 1.5 * IQR
+
+upper_limit = Q3 + 1.5 * IQR
+
+print("\nLower Limit =", lower_limit)
+
+print("Upper Limit =", upper_limit)
+
+# Remove outliers
+df = df[
+    (df['Marks'] >= lower_limit) &
+    (df['Marks'] <= upper_limit)
+]
+
+print("\nDataset After Removing Outliers")
+print(df)
+
+# Normalization
+df['Marks'] = (
+    (df['Marks'] - df['Marks'].min()) /
+    (df['Marks'].max() - df['Marks'].min())
+)
+
+print("\nNormalized Dataset")
+print(df)
+```
+
+---
+
+# Explanation
+
+## Missing Values
+
+Missing values are empty values in dataset.
+They are replaced using mean values.
+
+## Outliers
+
+Outliers are abnormal values different from other data.
+IQR method is used to detect outliers.
+
+## Data Transformation
+
+Normalization converts data into range between 0 and 1.
+
+---
+
+# Observations
+
+1. Missing values were detected and replaced.
+2. Outliers were identified using IQR method.
+3. Extreme values were removed.
+4. Normalization scaled data between 0 and 1.
+5. Data became cleaner and suitable for analysis.
+
+---
+
+# Viva Questions
+
+## What is Data Wrangling?
+
+Data wrangling is process of cleaning and transforming data.
+
+## What are Missing Values?
+
+Missing values are empty or null values in dataset.
+
+## What is an Outlier?
+
+Outlier is a value very different from other values.
+
+## What is IQR?
+
+IQR is Inter Quartile Range used for outlier detection.
+
+## What is Normalization?
+
+Normalization scales data into fixed range.
+
+## Why is Data Cleaning Important?
+
+It improves data quality and model accuracy.

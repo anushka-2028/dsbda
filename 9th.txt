@@ -1,0 +1,166 @@
+# Data Visualization II Practical (Titanic Dataset)
+
+## Aim
+
+Use the inbuilt Titanic dataset and plot a **box plot** for distribution of **age** with respect to **gender** and survival status.
+
+---
+
+# Step 1: Open Jupyter Notebook
+
+Open:
+
+* **Anaconda Navigator → Jupyter Notebook**
+  OR
+* **Google Colab**
+
+Create a new Python notebook.
+
+---
+
+# Step 2: Import Required Libraries
+
+Copy this code:
+
+```python
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+```
+
+---
+
+# Step 3: Load Titanic Dataset
+
+Copy this code:
+
+```python
+titanic = sns.load_dataset('titanic')
+```
+
+---
+
+# Step 4: Display First 5 Rows
+
+Copy this code:
+
+```python
+print(titanic.head())
+```
+
+This shows the dataset.
+
+---
+
+# Step 5: Check Required Columns
+
+Copy this code:
+
+```python
+print(titanic[['sex', 'age', 'survived']].head())
+```
+
+---
+
+# Step 6: Plot Box Plot
+
+Copy this complete code:
+
+```python
+plt.figure(figsize=(8,6))
+
+sns.boxplot(
+    x='sex',
+    y='age',
+    hue='survived',
+    data=titanic
+)
+
+plt.title('Age Distribution by Gender and Survival')
+plt.xlabel('Gender')
+plt.ylabel('Age')
+
+plt.show()
+```
+
+---
+
+# Step 7: Output
+
+You will get:
+
+* Male and Female categories
+* Age distribution
+* Separate colors for survived and not survived passengers
+
+---
+
+# Step 8: Observations / Inference
+
+Write these observations in exam:
+
+### Observations
+
+1. Female passengers had higher survival rate compared to males.
+2. Most passengers were between age 20 to 40 years.
+3. Many male passengers who did not survive had wider age distribution.
+4. Children and females were given higher priority during rescue.
+5. Box plot helps identify median, spread and outliers in age distribution.
+
+---
+
+# Full Practical Program
+
+Copy this full code together:
+
+```python
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Load Titanic dataset
+titanic = sns.load_dataset('titanic')
+
+# Display dataset
+print(titanic.head())
+
+# Plot boxplot
+plt.figure(figsize=(8,6))
+
+sns.boxplot(
+    x='sex',
+    y='age',
+    hue='survived',
+    data=titanic
+)
+
+plt.title('Age Distribution by Gender and Survival')
+plt.xlabel('Gender')
+plt.ylabel('Age')
+
+plt.show()
+```
+
+---
+
+# Viva Questions with Answers
+
+## 1. What is Data Visualization?
+
+Data visualization is graphical representation of data using charts and graphs.
+
+## 2. What is Box Plot?
+
+Box plot is a graph used to show distribution of data using quartiles.
+
+## 3. What does Seaborn library do?
+
+Seaborn is a Python library used for statistical data visualization.
+
+## 4. What is Titanic dataset?
+
+Titanic dataset contains passenger details like age, gender, fare and survival status.
+
+## 5. What is hue in seaborn?
+
+Hue is used to divide data into different color categories.

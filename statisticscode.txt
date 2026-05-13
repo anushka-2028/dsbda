@@ -1,0 +1,226 @@
+# Descriptive Statistics Practical
+
+## Aim
+
+Perform descriptive statistics operations:
+
+1. Find mean, median, minimum, maximum and standard deviation.
+2. Display statistical details of Iris dataset species.
+
+---
+
+# Import Libraries
+
+```python id="f4v8x2"
+import pandas as pd
+import numpy as np
+from sklearn.datasets import load_iris
+```
+
+---
+
+# Load Iris Dataset
+
+```python id="w7m2k5"
+iris = load_iris(as_frame=True)
+
+df = iris.frame
+
+print(df.head())
+```
+
+---
+
+# Add Species Names
+
+```python id="u3x6c9"
+df['species'] = df['target'].map({
+    0:'Iris-setosa',
+    1:'Iris-versicolor',
+    2:'Iris-virginica'
+})
+
+print(df.head())
+```
+
+---
+
+# Display Basic Statistical Details
+
+```python id="t8p1q4"
+print(df.describe())
+```
+
+---
+
+# Mean of Dataset
+
+```python id="m5n7z2"
+print("Mean")
+
+print(df.mean(numeric_only=True))
+```
+
+---
+
+# Median of Dataset
+
+```python id="v1y6r8"
+print("Median")
+
+print(df.median(numeric_only=True))
+```
+
+---
+
+# Minimum Values
+
+```python id="n9k4w3"
+print("Minimum Values")
+
+print(df.min(numeric_only=True))
+```
+
+---
+
+# Maximum Values
+
+```python id="j2f8u6"
+print("Maximum Values")
+
+print(df.max(numeric_only=True))
+```
+
+---
+
+# Standard Deviation
+
+```python id="r6h3x1"
+print("Standard Deviation")
+
+print(df.std(numeric_only=True))
+```
+
+---
+
+# Group Data by Species
+
+```python id="d7s2m9"
+grouped_data = df.groupby('species')
+
+print(grouped_data.mean(numeric_only=True))
+```
+
+---
+
+# Statistical Details of Each Species
+
+```python id="b4z7n5"
+for species_name, data in grouped_data:
+
+    print("\nSpecies:", species_name)
+
+    print(data.describe())
+```
+
+---
+
+# Full Program
+
+```python id="q9t5v1"
+import pandas as pd
+import numpy as np
+from sklearn.datasets import load_iris
+
+# Load iris dataset
+iris = load_iris(as_frame=True)
+
+df = iris.frame
+
+print(df.head())
+
+# Add species names
+df['species'] = df['target'].map({
+    0:'Iris-setosa',
+    1:'Iris-versicolor',
+    2:'Iris-virginica'
+})
+
+print(df.head())
+
+# Basic statistics
+print("\nBasic Statistical Details")
+print(df.describe())
+
+# Mean
+print("\nMean")
+print(df.mean(numeric_only=True))
+
+# Median
+print("\nMedian")
+print(df.median(numeric_only=True))
+
+# Minimum
+print("\nMinimum Values")
+print(df.min(numeric_only=True))
+
+# Maximum
+print("\nMaximum Values")
+print(df.max(numeric_only=True))
+
+# Standard deviation
+print("\nStandard Deviation")
+print(df.std(numeric_only=True))
+
+# Group by species
+grouped_data = df.groupby('species')
+
+print("\nMean Grouped by Species")
+print(grouped_data.mean(numeric_only=True))
+
+# Statistics for each species
+for species_name, data in grouped_data:
+
+    print("\nSpecies:", species_name)
+
+    print(data.describe())
+```
+
+---
+
+# Observations
+
+1. Mean gives average value of dataset.
+2. Median gives middle value.
+3. Standard deviation measures spread of data.
+4. Minimum and maximum show smallest and largest values.
+5. Iris dataset contains 3 flower species.
+6. Grouping helps compare species statistics.
+
+---
+
+# Viva Questions
+
+## What is Mean?
+
+Mean is average of all values.
+
+## What is Median?
+
+Median is middle value of ordered data.
+
+## What is Standard Deviation?
+
+It measures variation in data.
+
+## What is Descriptive Statistics?
+
+Descriptive statistics summarize and describe data.
+
+## What is GroupBy in pandas?
+
+GroupBy groups data based on categories.
+
+## What is Iris Dataset?
+
+Iris dataset contains flower measurements of 3 species.

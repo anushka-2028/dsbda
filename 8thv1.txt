@@ -1,0 +1,165 @@
+# Data Visualization I Practical (Titanic Dataset)
+
+## Aim
+
+Use the inbuilt Titanic dataset and plot a **histogram** to check how the ticket fare (`fare`) is distributed.
+
+---
+
+# Step 1: Open Jupyter Notebook
+
+Open:
+
+* **Anaconda Navigator → Jupyter Notebook**
+  OR
+* **Google Colab**
+
+Create a new Python notebook.
+
+---
+
+# Step 2: Import Required Libraries
+
+Copy this code:
+
+```python id="40vg5v"
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+```
+
+---
+
+# Step 3: Load Titanic Dataset
+
+Copy this code:
+
+```python id="f2fjyy"
+titanic = sns.load_dataset('titanic')
+```
+
+---
+
+# Step 4: Display First 5 Rows
+
+Copy this code:
+
+```python id="mn2d5u"
+print(titanic.head())
+```
+
+This shows the dataset.
+
+---
+
+# Step 5: Check Fare Column
+
+Copy this code:
+
+```python id="9fj0j9"
+print(titanic['fare'].head())
+```
+
+---
+
+# Step 6: Plot Histogram for Fare Distribution
+
+Copy this complete code:
+
+```python id="xupw5l"
+plt.figure(figsize=(8,6))
+
+sns.histplot(
+    data=titanic,
+    x='fare',
+    bins=30,
+    kde=True
+)
+
+plt.title('Distribution of Titanic Ticket Fare')
+plt.xlabel('Fare')
+plt.ylabel('Number of Passengers')
+
+plt.show()
+```
+
+---
+
+# Step 7: Output
+
+You will get:
+
+* Histogram showing ticket fare distribution
+* KDE curve showing data density
+
+---
+
+# Step 8: Observations / Inference
+
+Write these observations in exam:
+
+### Observations
+
+1. Most passengers purchased low-cost tickets.
+2. Very few passengers had high ticket fares.
+3. The data is positively skewed (right skewed).
+4. Histogram helps understand frequency distribution of fare values.
+5. KDE curve shows the density distribution of fares.
+
+---
+
+# Full Practical Program
+
+Copy this full code together:
+
+```python id="5mj6j0"
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Load Titanic dataset
+titanic = sns.load_dataset('titanic')
+
+# Display first rows
+print(titanic.head())
+
+# Plot histogram
+plt.figure(figsize=(8,6))
+
+sns.histplot(
+    data=titanic,
+    x='fare',
+    bins=30,
+    kde=True
+)
+
+plt.title('Distribution of Titanic Ticket Fare')
+plt.xlabel('Fare')
+plt.ylabel('Number of Passengers')
+
+plt.show()
+```
+
+---
+
+# Viva Questions with Answers
+
+## 1. What is Histogram?
+
+Histogram is a graph used to represent frequency distribution of numerical data.
+
+## 2. What is Seaborn?
+
+Seaborn is a Python library used for data visualization.
+
+## 3. What is KDE in histogram?
+
+KDE (Kernel Density Estimation) is a smooth curve showing data distribution.
+
+## 4. What does `bins` mean in histogram?
+
+Bins divide the data into intervals.
+
+## 5. What is Titanic dataset?
+
+Titanic dataset contains passenger details like age, fare, class and survival status.

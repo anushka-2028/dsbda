@@ -1,0 +1,224 @@
+Great 🔥 — this is **THE most important MapReduce program (WordCount)**
+I’ll give you **clean + exam-ready + easy to run**
+
+---
+
+# 🧪 Practical: WordCount using Hadoop MapReduce
+
+## ✅ Aim
+
+To count the number of occurrences of each word using Hadoop MapReduce.
+
+---
+
+## 🧠 Logic (super easy)
+
+👉 Input:
+
+```
+Hello Hadoop Hello Spark
+```
+
+👉 Output:
+
+```
+Hello 2
+Hadoop 1
+Spark 1
+```
+
+👉 Flow:
+
+* **Mapper → (word, 1)**
+* **Reducer → add counts**
+
+---
+
+# 💻 FULL JAVA CODE (3 FILES)
+
+---
+
+## 📄 1. WordMapper.java
+
+```java id="n2n0va"
+import java.io.IOException;
+import org.apache.hadoop.io.*;
+import org.apache.hadoop.mapreduce.Mapper;
+
+public class WordMapper extends Mapper<Object, Text, Text, IntWritable> {
+
+    private final static IntWritable one = new IntWritable(1);
+    private Text word = new Text();
+
+    public void map(Object key, Text value, Context context) throws IOException, InterruptedException {
+        String[] words = value.toString().split(" ");
+        for (String w : words) {
+            word.set(w);
+            context.write(word, one);
+        }
+    }
+}
+```
+
+---
+
+## 📄 2. WordReducer.java
+
+```java id="q8ifnb"
+import java.io.IOException;
+import org.apache.hadoop.io.*;
+import org.apache.hadoop.mapreduce.Reducer;
+
+public class WordReducer extends Reducer<Text, IntWritable, Text, IntWritable> {
+
+    public void reduce(Text key, Iterable<IntWritable> values, Context context)
+            throws IOException, InterruptedException {
+
+        int sum = 0;
+        for (IntWritable val : values) {
+            sum += val.get();
+        }
+        context.write(key, new IntWritable(sum));
+    }
+}
+```
+
+---
+
+## 📄 3. WordDriver.java
+
+```java id="vq1lmb"
+import org.apache.hadoop.conf.Configuration;
+import org.apache.hadoop.fs.Path;
+import org.apache.hadoop.io.*;
+import org.apache.hadoop.mapreduce.Job;
+import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
+import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
+
+public class WordDriver {
+
+    public static void main(String[] args) throws Exception {
+
+        Configuration conf = new Configuration();
+        Job job = Job.getInstance(conf, "Word Count");
+
+        job.setJarByClass(WordDriver.class);
+        job.setMapperClass(WordMapper.class);
+        job.setReducerClass(WordReducer.class);
+
+        job.setOutputKeyClass(Text.class);
+        job.setOutputValueClass(IntWritable.class);
+
+        FileInputFormat.addInputPath(job, new Path(args[0]));
+        FileOutputFormat.setOutputPath(job, new Path(args[1]));
+
+        System.exit(job.waitForCompletion(true) ? 0 : 1);
+    }
+}
+```
+
+---
+
+# ▶️ HOW TO RUN (LOCAL STANDALONE)
+
+## ✅ Step 1: Compile
+
+```bash id="jsccrg"
+javac -classpath `hadoop classpath` -d . WordMapper.java WordReducer.java WordDriver.java
+```
+
+---
+
+## ✅ Step 2: Create JAR
+
+```bash id="uxlvfa"
+jar -cvf wordcount.jar *.class
+```
+
+---
+
+## ✅ Step 3: Create Input
+
+```bash id="ep73b1"
+echo "Hello Hadoop Hello Spark" > input.txt
+```
+
+---
+
+## ✅ Step 4: Put in HDFS
+
+```bash id="qqh7ub"
+hdfs dfs -mkdir /input
+hdfs dfs -put input.txt /input
+```
+
+---
+
+## ✅ Step 5: Run Program
+
+```bash id="qijwo9"
+hadoop jar wordcount.jar WordDriver /input /output
+```
+
+---
+
+## ✅ Step 6: View Output
+
+```bash id="zk1c70"
+hdfs dfs -cat /output/part-r-00000
+```
+
+---
+
+# 📤 Output
+
+```text id="ex8z5u"
+Hello 2
+Hadoop 1
+Spark 1
+```
+
+---
+
+# 🎯 Key Points (EXAM GOLD)
+
+* Mapper → splits words
+* Reducer → counts
+* Output stored in HDFS
+
+---
+
+# 🎤 Viva Lines
+
+* “WordCount is a basic MapReduce program.”
+* “Mapper emits (word,1) pairs.”
+* “Reducer sums the counts.”
+* “Executed in Hadoop local standalone mode.”
+
+---
+
+# ⚠️ Common Mistakes
+
+* ❌ Forgetting JAR creation
+* ❌ Wrong input/output path
+* ❌ Output folder already exists (delete before rerun)
+
+👉 Delete output:
+
+```bash id="61tmc3"
+hdfs dfs -rm -r /output
+```
+
+---
+
+# 💡 1-Line Memory Trick
+
+👉 **Split → Map → Count → Reduce**
+
+---
+
+If you want next:
+✔ Diagram (VERY IMPORTANT)
+✔ OR short revision sheet
+
+👉 Say “diagram” or next practical 🔥

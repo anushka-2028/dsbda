@@ -1,0 +1,208 @@
+# Data Analytics I Practical
+
+## Aim
+
+Create a Linear Regression Model using Python to predict house prices using Boston Housing Dataset.
+
+---
+
+# Import Libraries
+
+```python id="8r1m5a"
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+from sklearn.datasets import fetch_openml
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+```
+
+---
+
+# Load Boston Housing Dataset
+
+```python id="x6k2t9"
+boston = fetch_openml(name='boston', version=1, as_frame=True)
+
+df = boston.frame
+
+print(df.head())
+```
+
+---
+
+# Select Input and Output
+
+```python id="u5n7c3"
+X = df.drop('MEDV', axis=1)
+
+y = df['MEDV']
+```
+
+---
+
+# Split Dataset
+
+```python id="v9p4s1"
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    random_state=42
+)
+```
+
+---
+
+# Create Linear Regression Model
+
+```python id="d8m6w2"
+model = LinearRegression()
+
+model.fit(X_train, y_train)
+```
+
+---
+
+# Predict House Prices
+
+```python id="j3f7n5"
+y_pred = model.predict(X_test)
+
+print("Predicted Prices:")
+print(y_pred)
+```
+
+---
+
+# Find Model Accuracy using R2 Score
+
+```python id="c2k9v4"
+r2 = r2_score(y_test, y_pred)
+
+print("R2 Score =", r2)
+```
+
+---
+
+# Find Mean Squared Error
+
+```python id="f4p1z7"
+mse = mean_squared_error(y_test, y_pred)
+
+print("Mean Squared Error =", mse)
+```
+
+---
+
+# Plot Actual vs Predicted Values
+
+```python id="w7n2y8"
+plt.scatter(y_test, y_pred)
+
+plt.xlabel("Actual Prices")
+plt.ylabel("Predicted Prices")
+plt.title("Actual vs Predicted Prices")
+
+plt.show()
+```
+
+---
+
+# Full Program
+
+```python id="q5m8x1"
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+from sklearn.datasets import fetch_openml
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error, r2_score
+
+# Load dataset
+boston = fetch_openml(name='boston', version=1, as_frame=True)
+
+df = boston.frame
+
+print(df.head())
+
+# Input and output
+X = df.drop('MEDV', axis=1)
+
+y = df['MEDV']
+
+# Split dataset
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y,
+    test_size=0.2,
+    random_state=42
+)
+
+# Create model
+model = LinearRegression()
+
+# Train model
+model.fit(X_train, y_train)
+
+# Prediction
+y_pred = model.predict(X_test)
+
+print("Predicted Prices:")
+print(y_pred)
+
+# R2 Score
+r2 = r2_score(y_test, y_pred)
+
+print("R2 Score =", r2)
+
+# Mean Squared Error
+mse = mean_squared_error(y_test, y_pred)
+
+print("Mean Squared Error =", mse)
+
+# Graph
+plt.scatter(y_test, y_pred)
+
+plt.xlabel("Actual Prices")
+plt.ylabel("Predicted Prices")
+plt.title("Actual vs Predicted Prices")
+
+plt.show()
+```
+
+---
+
+# Observations
+
+1. Linear Regression predicts house prices.
+2. Dataset contains house features and prices.
+3. R2 Score measures model performance.
+4. Mean Squared Error shows prediction error.
+5. Scatter plot compares actual and predicted values.
+
+---
+
+# Viva Questions
+
+## What is Linear Regression?
+
+Linear Regression is a supervised learning algorithm used for prediction.
+
+## What is Boston Housing Dataset?
+
+It is a dataset containing house prices and house features.
+
+## What is R2 Score?
+
+R2 Score measures accuracy of regression model.
+
+## What is Mean Squared Error?
+
+MSE measures average prediction error.
+
+## Why split dataset?
+
+Dataset is split for training and testing model.

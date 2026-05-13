@@ -1,0 +1,205 @@
+You’re right 👍 — let’s make this **complete: install + FULL MapReduce code + run (copy-paste ready)**
+
+---
+
+# 🐧 🚀 PART 1: HADOOP INSTALL (SHORT)
+
+```bash
+sudo apt update
+sudo apt install openjdk-11-jdk -y
+
+wget https://downloads.apache.org/hadoop/common/hadoop-3.3.6/hadoop-3.3.6.tar.gz
+tar -xvzf hadoop-3.3.6.tar.gz
+mv hadoop-3.3.6 hadoop
+sudo mv hadoop /usr/local/
+
+echo 'export HADOOP_HOME=/usr/local/hadoop' >> ~/.bashrc
+echo 'export PATH=$PATH:$HADOOP_HOME/bin:$HADOOP_HOME/sbin' >> ~/.bashrc
+source ~/.bashrc
+
+sudo apt install ssh -y
+ssh-keygen -t rsa -P ""
+cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+
+echo 'export JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64' >> /usr/local/hadoop/etc/hadoop/hadoop-env.sh
+
+hdfs namenode -format
+start-dfs.sh
+```
+
+---
+
+# 🧪 🚀 PART 2: MAPREDUCE CODE (COPY THESE FILES)
+
+---
+
+## 📄 1. LogMapper.java
+
+```java
+import java.io.IOException;
+import org.apache.hadoop.io.*;
+import org.apache.hadoop.mapreduce.Mapper;
+
+public class LogMapper extends Mapper<Object, Text, Text, IntWritable> {
+
+    private final static IntWritable one = new IntWritable(1);
+    private Text word = new Text();
+
+    public void map(Object key, Text value, Context context) throws IOException, InterruptedException {
+        String[] words = value.toString().split(" ");
+        for (String w : words) {
+            word.set(w);
+            context.write(word, one);
+        }
+    }
+}
+```
+
+---
+
+## 📄 2. LogReducer.java
+
+```java
+import java.io.IOException;
+import org.apache.hadoop.io.*;
+import org.apache.hadoop.mapreduce.Reducer;
+
+public class LogReducer extends Reducer<Text, IntWritable, Text, IntWritable> {
+
+    public void reduce(Text key, Iterable<IntWritable> values, Context context)
+            throws IOException, InterruptedException {
+
+        int sum = 0;
+        for (IntWritable val : values) {
+            sum += val.get();
+        }
+        context.write(key, new IntWritable(sum));
+    }
+}
+```
+
+---
+
+## 📄 3. LogDriver.java
+
+```java
+import org.apache.hadoop.conf.Configuration;
+import org.apache.hadoop.fs.Path;
+import org.apache.hadoop.io.*;
+import org.apache.hadoop.mapreduce.Job;
+import org.apache.hadoop.mapreduce.lib.input.FileInputFormat;
+import org.apache.hadoop.mapreduce.lib.output.FileOutputFormat;
+
+public class LogDriver {
+
+    public static void main(String[] args) throws Exception {
+
+        Configuration conf = new Configuration();
+        Job job = Job.getInstance(conf, "Log Analysis");
+
+        job.setJarByClass(LogDriver.class);
+        job.setMapperClass(LogMapper.class);
+        job.setReducerClass(LogReducer.class);
+
+        job.setOutputKeyClass(Text.class);
+        job.setOutputValueClass(IntWritable.class);
+
+        FileInputFormat.addInputPath(job, new Path(args[0]));
+        FileOutputFormat.setOutputPath(job, new Path(args[1]));
+
+        System.exit(job.waitForCompletion(true) ? 0 : 1);
+    }
+}
+```
+
+---
+
+# ▶️ 🚀 PART 3: RUN MAPREDUCE
+
+---
+
+## ✅ Step 1: Compile
+
+```bash
+javac -classpath `hadoop classpath` -d . LogMapper.java LogReducer.java LogDriver.java
+```
+
+---
+
+## ✅ Step 2: Create JAR
+
+```bash
+jar -cvf log.jar *.class
+```
+
+---
+
+## ✅ Step 3: Create Input
+
+```bash
+echo "INFO login ERROR disk ERROR memory" > input.txt
+```
+
+---
+
+## ✅ Step 4: Put in HDFS
+
+```bash
+hdfs dfs -mkdir /input
+hdfs dfs -put input.txt /input
+```
+
+---
+
+## ✅ Step 5: Run Job
+
+```bash
+hadoop jar log.jar LogDriver /input /output
+```
+
+---
+
+## ✅ Step 6: View Output
+
+```bash
+hdfs dfs -cat /output/part-r-00000
+```
+
+---
+
+# 📤 OUTPUT
+
+```text
+INFO 1
+ERROR 2
+login 1
+disk 1
+memory 1
+```
+
+---
+
+# 🎯 FINAL MEMORY FLOW (IMPORTANT)
+
+👉 **Code → Compile → JAR → HDFS → Run → Output**
+
+---
+
+# 🎤 VIVA LINE
+
+> “Mapper generates key-value pairs and Reducer aggregates them. The job is executed using Hadoop with input/output handled by HDFS.”
+
+---
+
+# ⚠️ Reality Tip
+
+If anything fails:
+👉 Just explain steps — that’s usually enough in viva
+
+---
+
+If you want next:
+✔ Diagram (VERY IMPORTANT)
+✔ OR next practical
+
+👉 Say “diagram” or send next 🔥
